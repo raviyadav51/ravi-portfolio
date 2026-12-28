@@ -12,63 +12,102 @@
 <meta property="og:image" content="https://raviyadav51.github.io/ravi-portfolio/img/checkout.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600&amp;display=swap">
 <style>
-  :root { color-scheme: light; --ink: #0b0d10; --soft: #525a64; --line: #ccd3da; --edge: #acb5bd; --blue: #2f4bd8; }
+  :root { color-scheme: light; --ink: #0b0d10; --soft: #525a64; --line: #ccd3da; --edge: #acb5bd; --blue: #2f4bd8; --lav: #7f87b2; --out: cubic-bezier(.16,1,.3,1); }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { margin: 0; color: var(--ink); background: #fff; font: 400 16px/1.6 Alexandria, "Helvetica Neue", Arial, sans-serif; }
+  html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; overflow-x: clip; color: var(--ink); background: #fff; font: 400 16px/1.6 Alexandria, "Helvetica Neue", Arial, sans-serif; }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(75% 95% at 50% 50%, #fff 45%, #dfe4e8 78%, var(--edge) 118%); }
+  body::after { content: ""; position: fixed; inset: 0; z-index: 9; background: var(--lav); pointer-events: none; animation: open 1.1s ease-out forwards; }
+  @keyframes open { to { opacity: 0; visibility: hidden; } }
+  #rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
   ul { list-style: none; margin: 0; padding: 0; }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
-  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
 
   .nav { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+  .nav::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 3px; background: var(--ink); transform: scaleX(var(--read, 0)); transform-origin: 0 50%; }
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; }
   .nav b { font-weight: 600; white-space: nowrap; }
   .nav b a { text-decoration: none; }
   .nav ul { display: flex; gap: 6px; }
-  .nav li a { display: block; padding: 9px 14px; border-radius: 99px; text-decoration: none; font-size: 15px; white-space: nowrap; }
+  .nav li a { display: block; padding: 9px 14px; border-radius: 99px; text-decoration: none; font-size: 15px; white-space: nowrap; transition: background-color .25s, color .25s; }
   .nav li a:hover { background: #e9edf1; }
   .nav li a[aria-current] { background: var(--ink); color: #fff; }
 
-  .intro { display: grid; grid-template-columns: 270px 1fr; gap: 56px; align-items: center; padding: 64px 0 56px; }
-  .intro img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 15%; border-radius: 26px; }
-  h1 { margin: 0 0 18px; font-size: clamp(1.8rem, 4.2vw, 2.9rem); line-height: 1.18; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
-  .intro p { margin: 0 0 12px; max-width: 60ch; }
+  .intro { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: clamp(32px, 6vw, 84px); align-items: center; min-height: min(calc(100svh - 62px), 780px); padding: 44px 0; }
+  .photo { overflow: hidden; border-radius: 30px; }
+  .photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 15%; scale: 1.1; translate: 0 var(--shift, 0px); }
+  h1 { margin: 0 0 24px; font-size: clamp(2.1rem, 5.3vw, 4.1rem); line-height: 1.1; font-weight: 600; letter-spacing: -.03em; }
+  h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+  .js h1 .w > span { display: inline-block; animation: rise .9s var(--out) both; animation-delay: calc(.35s + var(--i) * 55ms); }
+  @keyframes rise { from { transform: translateY(110%); } }
+  .intro p { margin: 0 0 12px; max-width: 58ch; font-weight: 300; font-size: 17px; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 99px; border: 1.5px solid var(--ink); text-decoration: none; font-weight: 500; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 99px; border: 1.5px solid var(--ink); text-decoration: none; font-weight: 500; transition: background-color .25s, color .25s, border-color .25s, transform .25s var(--out); }
+  .btn:hover { transform: translateY(-3px); }
   .btn.dark, .btn:hover { background: var(--ink); color: #fff; }
   .btn.dark:hover { background: var(--blue); border-color: var(--blue); }
 
-  section { padding: 48px 0; border-top: 1px solid var(--line); }
-  h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; font-weight: 600; }
-  .sub { margin: 6px 0 26px; color: var(--soft); }
+  section { padding: clamp(52px, 8vw, 96px) 0 0; }
+  h2 { margin: 0; font-size: clamp(1.8rem, 4.2vw, 3rem); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+  .sub { margin: 10px 0 34px; color: var(--soft); font-size: 18px; font-weight: 300; }
 
   .grid { display: grid; gap: 28px 20px; }
   .ads { grid-template-columns: .5625fr .5625fr 1.7778fr; }
-  .long { grid-template-columns: 1fr 1fr; }
-  .short { grid-template-columns: repeat(5, 1fr); }
+  .hits { grid-template-columns: repeat(4, 1fr); }
+  /* Long-form: video and big title swap sides on every row */
+  .long { gap: clamp(36px, 6vw, 76px); }
+  .long .card { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; }
+  .long li:nth-child(even) .thumb { order: 2; }
+  .long .name { margin: 0; }
+  .long .title { font-weight: 200; font-size: clamp(1.5rem, 3.3vw, 2.7rem); line-height: 1.22; letter-spacing: -.02em; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 1px no-repeat; transition: background-size .6s var(--out); }
+  .long .card:hover .title { background-size: 100% 1px; }
+  .long .name small { margin-top: 14px; font-size: 16px; }
+  /* Reels ribbon: drifts by itself, can also be swiped */
+  .ribbon { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; margin: 56px calc(50% - 50vw) 0; padding: 10px 20px; }
+  .ribbon::-webkit-scrollbar { display: none; }
+  .ribbon li { flex: 0 0 clamp(170px, 19vw, 250px); }
   .card { display: block; text-decoration: none; }
-  .thumb { position: relative; display: block; overflow: hidden; border-radius: 16px; background: #dfe4e8; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb { position: relative; display: block; overflow: hidden; border-radius: 18px; background: #dfe4e8; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--out), box-shadow .5s; }
+  .card:hover .thumb { box-shadow: 0 22px 44px -18px rgba(28,34,62,.5); }
+  .prev { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
+  .prev.on { opacity: 1; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--out); }
+  .card:hover .thumb img { scale: 1.06; }
   .tall .thumb { aspect-ratio: 9/16; }
   .wide .thumb { aspect-ratio: 16/9; }
-  .play { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(255,255,255,.94); transition: transform .2s; }
+  .play { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(255,255,255,.94); transition: transform .4s var(--out), opacity .3s; }
+  .prev.on + .play { transform: scale(.72); opacity: .85; }
   .play::after { content: ""; position: absolute; left: 21px; top: 16px; border-left: 17px solid var(--ink); border-block: 11px solid transparent; }
-  .card:hover .play { transform: scale(1.12); }
-  .badge { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; }
+  .card:hover .play { transform: scale(1.18); opacity: 1; }
+  .views { display: block; font-size: clamp(1.4rem, 2.7vw, 2.2rem); line-height: 1.2; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin: 4px 0; }
   .name { display: block; margin-top: 10px; font-weight: 500; font-size: 15px; line-height: 1.4; }
   .name small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; color: var(--soft); }
 
+  /* Things slide in as they reach the screen (only when scripts run) */
+  .js .reveal { opacity: 0; translate: 0 46px; transition: opacity .9s ease-out, translate 1s var(--out); transition-delay: calc(var(--d, 0) * 90ms); }
+  .js .long .reveal:not(.in) { translate: -90px 0; }
+  .js .long .reveal:nth-child(even):not(.in) { translate: 90px 0; }
+  .js .reveal.in { opacity: 1; translate: 0 0; }
+
+  .learnt { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .learnt img { width: 100%; height: auto; border-radius: 26px; }
+  .learnt .sub { margin-bottom: 0; }
   .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .tools li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: #fff; }
-  footer { padding: 22px 0 40px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); }
+  .tools li { padding: 10px 20px; font-size: 17px; border: 1px solid var(--line); border-radius: 99px; background: #fff; }
+  footer { margin-top: clamp(52px, 8vw, 96px); padding: 22px 0 40px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); }
+
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  footer button { font: inherit; color: var(--ink); background: none; border: 1px solid var(--edge); border-radius: 99px; padding: 8px 16px; cursor: pointer; }
 
   dialog { width: fit-content; margin: auto; max-width: none; max-height: none; padding: 0; border: 0; background: none; color: #fff; }
   dialog::backdrop { background: rgba(8,10,13,.9); }
+  dialog[open] { animation: pop .45s var(--out); }
+  @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(20px); } }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; }
   .bar p { margin: 0; font-weight: 500; }
   .bar button { flex: none; font: inherit; font-weight: 500; padding: 9px 18px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); cursor: pointer; }
@@ -83,17 +122,28 @@
     .nav .wrap { display: block; padding: 10px 0 8px; }
     .nav ul { margin: 6px -6px 0; justify-content: space-between; gap: 0; }
     .nav li a { padding: 8px 10px; font-size: 14px; }
-    .intro { grid-template-columns: 1fr; gap: 26px; padding: 30px 0 38px; }
-    .intro img { width: 170px; }
-    section { padding: 36px 0; }
-    .ads, .short { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+    .intro { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 28px 0 8px; }
+    .photo { width: 210px; border-radius: 24px; }
+    .intro p { font-size: 16px; }
+    .ads, .hits { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
     .ads .wide { grid-column: 1 / -1; }
-    .long { grid-template-columns: 1fr; }
+    .long .card, .learnt { grid-template-columns: 1fr; gap: 16px; }
+    .long li:nth-child(even) .thumb { order: 0; }
+    .long .name small { margin-top: 6px; }
+    .js .long .reveal:not(.in) { translate: -40px 0; }
+    .js .long .reveal:nth-child(even):not(.in) { translate: 40px 0; }
+    .ribbon { margin-top: 40px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .play { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+    #rain { display: none; }
+  }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body id="top">
+<canvas id="rain" aria-hidden="true"></canvas>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -109,9 +159,9 @@
 
 <main class="wrap">
   <header class="intro">
-    <img src="img/ravi.jpg" alt="Ravi Yadav">
+    <div class="photo"><img src="img/ravi.jpg" alt="Ravi Yadav"></div>
     <div>
-      <h1>I turn raw footage into content people actually watch.</h1>
+      <h1><span class="w"><span style="--i:0">I</span></span> <span class="w"><span style="--i:1">turn</span></span> <span class="w"><span style="--i:2">raw</span></span> <span class="w"><span style="--i:3">footage</span></span> <span class="w"><span style="--i:4">into</span></span> <span class="w"><span style="--i:5">content</span></span> <span class="w"><span style="--i:6">people</span></span> <span class="w"><span style="--i:7">actually</span></span> <span class="w"><span style="--i:8">watch.</span></span></h1>
       <p>I'm Ravi Yadav, a video editor and motion designer based in India with 4+ years in content and advertising.</p>
       <p>I've worked on videos for SpeakX, Sula Vineyards, Kotak Neo, Angel One and Appreciate Wealth. I trained at Aevy TV's Video Mastery Cohort.</p>
       <div class="btns">
@@ -122,146 +172,156 @@
   </header>
 
   <section id="ads">
-    <h2>Ads</h2>
-    <p class="sub">Recent work for SpeakX, an English-learning app with MS Dhoni.</p>
+    <h2 class="reveal">Ads</h2>
+    <p class="sub reveal">Recent work for SpeakX, an English-learning app with MS Dhoni.</p>
     <ul class="grid ads">
-      <li class="tall">
+      <li class="tall reveal">
         <a class="card" href="video/bymistakely.mp4" data-file="bymistakely" data-shape="tall" data-title="SpeakX: Bymistakely" aria-label="Play video: SpeakX: Bymistakely">
-          <span class="thumb"><img src="img/bymistakely.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">SpeakX: Bymistakely<small>AI animated ad, made from my own idea.</small></span>
+          <span class="thumb"><img src="img/bymistakely.jpg" alt="" loading="lazy"><video class="prev" data-src="prev/bymistakely.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="play" aria-hidden="true"></span></span>
+          <span class="name"><span class="title">SpeakX: Bymistakely</span><small>AI animated ad, made from my own idea.</small></span>
         </a>
       </li>
-      <li class="tall">
+      <li class="tall reveal">
         <a class="card" href="video/dhoni-school.mp4" data-file="dhoni-school" data-shape="tall" data-title="SpeakX × MS Dhoni: School" aria-label="Play video: SpeakX × MS Dhoni: School">
-          <span class="thumb"><img src="img/dhoni-school.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">SpeakX × MS Dhoni: School<small>15s ad. Subtitles, reframe and end card by me.</small></span>
+          <span class="thumb"><img src="img/dhoni-school.jpg" alt="" loading="lazy"><video class="prev" data-src="prev/dhoni-school.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="play" aria-hidden="true"></span></span>
+          <span class="name"><span class="title">SpeakX × MS Dhoni: School</span><small>15s ad. Subtitles, reframe and end card by me.</small></span>
         </a>
       </li>
-      <li class="wide">
+      <li class="wide reveal">
         <a class="card" href="video/checkout.mp4" data-file="checkout" data-shape="wide" data-title="MS Dhoni × Sia: Checkout Video" aria-label="Play video: MS Dhoni × Sia: Checkout Video">
-          <span class="thumb"><img src="img/checkout.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">MS Dhoni × Sia: Checkout Video<small>In-app video. Edit, motion graphics and AI presenter.</small></span>
+          <span class="thumb"><img src="img/checkout.jpg" alt="" loading="lazy"><video class="prev" data-src="prev/checkout.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="play" aria-hidden="true"></span></span>
+          <span class="name"><span class="title">MS Dhoni × Sia: Checkout Video</span><small>In-app video. Edit, motion graphics and AI presenter.</small></span>
         </a>
       </li>
     </ul>
   </section>
 
   <section id="long">
-    <h2>Long-form</h2>
-    <p class="sub">Edits that hold attention from start to finish.</p>
+    <h2 class="reveal">Long-form</h2>
+    <p class="sub reveal">Edits that hold attention from start to finish.</p>
     <ul class="grid long">
-      <li class="wide">
+      <li class="wide reveal">
         <a class="card" href="https://www.youtube.com/watch?v=4UOVcUSai8Y" data-yt="4UOVcUSai8Y" data-shape="wide" data-title="How Ford Motors Created Its Greatest Rival" aria-label="Play video: How Ford Motors Created Its Greatest Rival">
           <span class="thumb"><img src="img/ford.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">How Ford Motors Created Its Greatest Rival<small>Business documentary</small></span>
+          <span class="name"><span class="title">How Ford Motors Created Its Greatest Rival</span><small>Business documentary</small></span>
         </a>
       </li>
-      <li class="wide">
+      <li class="wide reveal">
         <a class="card" href="https://www.youtube.com/watch?v=VZtCqskUgIs" data-yt="VZtCqskUgIs" data-shape="wide" data-title="SulaFest 2025: Relive the Magic" aria-label="Play video: SulaFest 2025: Relive the Magic">
           <span class="thumb"><img src="img/sulafest.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">SulaFest 2025: Relive the Magic<small>Sula Vineyards event film</small></span>
+          <span class="name"><span class="title">SulaFest 2025: Relive the Magic</span><small>Sula Vineyards event film</small></span>
         </a>
       </li>
-      <li class="wide">
+      <li class="wide reveal">
         <a class="card" href="https://www.youtube.com/watch?v=bpPHOwwnkwk" data-yt="bpPHOwwnkwk" data-shape="wide" data-title="The Dark Reality of IPOs" aria-label="Play video: The Dark Reality of IPOs">
           <span class="thumb"><img src="img/ipos.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">The Dark Reality of IPOs<small>Angel One explainer</small></span>
+          <span class="name"><span class="title">The Dark Reality of IPOs</span><small>Angel One explainer</small></span>
         </a>
       </li>
-      <li class="wide">
+      <li class="wide reveal">
         <a class="card" href="https://www.youtube.com/watch?v=NFsozqEK79o" data-yt="NFsozqEK79o" data-shape="wide" data-title="Why Zuckerberg&#x27;s Twitter Is a Problem for Musk" aria-label="Play video: Why Zuckerberg&#x27;s Twitter Is a Problem for Musk">
           <span class="thumb"><img src="img/musk-zuck.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Why Zuckerberg&#x27;s Twitter Is a Problem for Musk<small>Business commentary</small></span>
+          <span class="name"><span class="title">Why Zuckerberg&#x27;s Twitter Is a Problem for Musk</span><small>Business commentary</small></span>
         </a>
       </li>
     </ul>
   </section>
 
   <section id="short">
-    <h2>Short-form &amp; Reels</h2>
-    <p class="sub">Built to stop the scroll. The top four crossed 3 million views together.</p>
-    <ul class="grid short">
-      <li class="tall">
+    <h2 class="reveal">Short-form &amp; Reels</h2>
+    <p class="sub reveal">Built to stop the scroll. These four crossed 3 million views together.</p>
+    <ul class="grid hits">
+      <li class="tall reveal">
         <a class="card" href="https://www.youtube.com/watch?v=VZ8w38zHdnw" data-yt="VZ8w38zHdnw" data-shape="tall" data-title="US Stock Investing for Beginners" aria-label="Play video: US Stock Investing for Beginners">
-          <span class="thumb"><img src="img/us-stocks.jpg" alt="" loading="lazy"><span class="badge">1.7M views</span><span class="play" aria-hidden="true"></span></span>
-          <span class="name">US Stock Investing for Beginners</span>
+          <span class="thumb"><img src="img/us-stocks.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+          <span class="name"><strong class="views"><span data-count>1.7M</span> views</strong><span class="title">US Stock Investing for Beginners</span></span>
         </a>
       </li>
-      <li class="tall">
+      <li class="tall reveal">
         <a class="card" href="https://www.youtube.com/watch?v=Yr7dtVYYqpk" data-yt="Yr7dtVYYqpk" data-shape="tall" data-title="Chipotle Stock Jumps Sky High" aria-label="Play video: Chipotle Stock Jumps Sky High">
-          <span class="thumb"><img src="img/chipotle.jpg" alt="" loading="lazy"><span class="badge">544K views</span><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Chipotle Stock Jumps Sky High</span>
+          <span class="thumb"><img src="img/chipotle.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+          <span class="name"><strong class="views"><span data-count>544K</span> views</strong><span class="title">Chipotle Stock Jumps Sky High</span></span>
         </a>
       </li>
-      <li class="tall">
+      <li class="tall reveal">
         <a class="card" href="https://www.youtube.com/watch?v=Dn1WfCgIFgw" data-yt="Dn1WfCgIFgw" data-shape="tall" data-title="Guess the Stock: Steel to Tractors, Jeeps &amp; EVs" aria-label="Play video: Guess the Stock: Steel to Tractors, Jeeps &amp; EVs">
-          <span class="thumb"><img src="img/guess-stock.jpg" alt="" loading="lazy"><span class="badge">492K views</span><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Guess the Stock: Steel to Tractors, Jeeps &amp; EVs</span>
+          <span class="thumb"><img src="img/guess-stock.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+          <span class="name"><strong class="views"><span data-count>492K</span> views</strong><span class="title">Guess the Stock: Steel to Tractors, Jeeps &amp; EVs</span></span>
         </a>
       </li>
-      <li class="tall">
+      <li class="tall reveal">
         <a class="card" href="https://www.youtube.com/watch?v=PtYBcotngik" data-yt="PtYBcotngik" data-shape="tall" data-title="Guess the Company Behind Maggi &amp; KitKat" aria-label="Play video: Guess the Company Behind Maggi &amp; KitKat">
-          <span class="thumb"><img src="img/guess-company.jpg" alt="" loading="lazy"><span class="badge">305K views</span><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Guess the Company Behind Maggi &amp; KitKat</span>
+          <span class="thumb"><img src="img/guess-company.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+          <span class="name"><strong class="views"><span data-count>305K</span> views</strong><span class="title">Guess the Company Behind Maggi &amp; KitKat</span></span>
         </a>
       </li>
+    </ul>
+    <ul class="ribbon" id="ribbon" aria-label="More reels">
       <li class="tall">
         <a class="card" href="https://www.youtube.com/watch?v=FGkDddD0Oqw" data-yt="FGkDddD0Oqw" data-shape="tall" data-title="Invest With Just ₹1" aria-label="Play video: Invest With Just ₹1">
           <span class="thumb"><img src="img/invest-1.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Invest With Just ₹1</span>
+          <span class="name"><span class="title">Invest With Just ₹1</span></span>
         </a>
       </li>
       <li class="tall">
         <a class="card" href="https://www.youtube.com/watch?v=xrNHiP_IID8" data-yt="xrNHiP_IID8" data-shape="tall" data-title="Tesla Deep Dive" aria-label="Play video: Tesla Deep Dive">
           <span class="thumb"><img src="img/tesla.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Tesla Deep Dive</span>
+          <span class="name"><span class="title">Tesla Deep Dive</span></span>
         </a>
       </li>
       <li class="tall">
         <a class="card" href="https://www.youtube.com/watch?v=5GfA_8iJKvs" data-yt="5GfA_8iJKvs" data-shape="tall" data-title="The Chinese McDonald&#x27;s" aria-label="Play video: The Chinese McDonald&#x27;s">
           <span class="thumb"><img src="img/chinese-mcd.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">The Chinese McDonald&#x27;s</span>
+          <span class="name"><span class="title">The Chinese McDonald&#x27;s</span></span>
         </a>
       </li>
       <li class="tall">
         <a class="card" href="https://www.youtube.com/watch?v=sM8pvkH2gIA" data-yt="sM8pvkH2gIA" data-shape="tall" data-title="Zuck Becomes the 4th Richest Person" aria-label="Play video: Zuck Becomes the 4th Richest Person">
           <span class="thumb"><img src="img/zuck-richest.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Zuck Becomes the 4th Richest Person</span>
+          <span class="name"><span class="title">Zuck Becomes the 4th Richest Person</span></span>
         </a>
       </li>
       <li class="tall">
         <a class="card" href="https://www.youtube.com/watch?v=BCKwyDz08hU" data-yt="BCKwyDz08hU" data-shape="tall" data-title="Abroad Ghumna: The New Indian Craze?" aria-label="Play video: Abroad Ghumna: The New Indian Craze?">
           <span class="thumb"><img src="img/abroad.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Abroad Ghumna: The New Indian Craze?</span>
+          <span class="name"><span class="title">Abroad Ghumna: The New Indian Craze?</span></span>
         </a>
       </li>
       <li class="tall">
         <a class="card" href="https://www.youtube.com/watch?v=TcjSfQQG2cQ" data-yt="TcjSfQQG2cQ" data-shape="tall" data-title="Turn Gaming Into Gold" aria-label="Play video: Turn Gaming Into Gold">
           <span class="thumb"><img src="img/gaming-gold.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-          <span class="name">Turn Gaming Into Gold</span>
+          <span class="name"><span class="title">Turn Gaming Into Gold</span></span>
         </a>
       </li>
     </ul>
   </section>
 
+  <section class="learnt">
+    <img class="reveal" src="img/certificate.jpg" alt="Certificate of completion: Ravi Yadav, Batch 4 of Aevy TV's Video Mastery Cohort" loading="lazy" width="1016" height="726">
+    <div class="reveal">
+      <h2>Learnt from the best. Built for the real world.</h2>
+      <p class="sub">Graduate of Aevy TV's Video Mastery Cohort, Batch 4.</p>
+    </div>
+  </section>
+
   <section id="tools">
-    <h2>Tools I use</h2>
+    <h2 class="reveal">Tools I use</h2>
     <ul class="tools">
-      <li>Premiere Pro</li>
-      <li>After Effects</li>
-      <li>Photoshop</li>
-      <li>Illustrator</li>
-      <li>Runway</li>
-      <li>HeyGen</li>
-      <li>ElevenLabs</li>
-      <li>Suno</li>
-      <li>Claude</li>
+      <li class="reveal">Premiere Pro</li>
+      <li class="reveal">After Effects</li>
+      <li class="reveal">Photoshop</li>
+      <li class="reveal">Illustrator</li>
+      <li class="reveal">Runway</li>
+      <li class="reveal">HeyGen</li>
+      <li class="reveal">ElevenLabs</li>
+      <li class="reveal">Suno</li>
+      <li class="reveal">Claude</li>
     </ul>
   </section>
 
   <section id="contact">
-    <h2>Let's make something worth watching.</h2>
-    <p class="sub">Email or WhatsApp works best.</p>
+    <h2 class="reveal">Let's make something worth watching.</h2>
+    <p class="sub reveal">Email or WhatsApp works best.</p>
     <div class="btns">
       <a class="btn dark" href="mailto:yesraviiyadav@gmail.com">yesraviiyadav@gmail.com</a>
       <a class="btn" href="https://api.whatsapp.com/send?phone=917017429828&amp;text=Hey%20I%27d%20like%20to%20work%20with%20you" target="_blank" rel="noopener">WhatsApp</a>
@@ -271,7 +331,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Ravi Yadav</div></footer>
+<footer><div class="wrap"><span>© 2026 Ravi Yadav</span><button type="button" id="motion" aria-pressed="false">Pause motion</button></div></footer>
 
 <dialog id="player" aria-labelledby="ptitle">
   <div class="bar"><p id="ptitle"></p><button type="button" id="pclose">Close</button></div>
@@ -282,7 +342,22 @@
 (function () {
   var player = document.getElementById('player'), stage = document.getElementById('stage'), title = document.getElementById('ptitle');
 
-  document.querySelectorAll('.card').forEach(function (card) {
+  var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var each = function (sel, fn) { [].forEach.call(document.querySelectorAll(sel), fn); };
+
+  /* Second copy of the reels, so the ribbon can loop without a gap */
+  var ribbon = document.getElementById('ribbon'), first = ribbon.children[0], copy = null;
+  if (!still) {
+    [].slice.call(ribbon.children).forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelector('a').tabIndex = -1;
+      ribbon.appendChild(c);
+      copy = copy || c;
+    });
+  }
+
+  each('.card', function (card) {
     card.addEventListener('click', function (ev) {
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || !player.showModal) return; // the plain link still works
       ev.preventDefault();
@@ -303,16 +378,125 @@
       title.textContent = d.title;
       player.dataset.shape = d.shape;
       player.showModal();
+      previews();
     });
   });
   document.getElementById('pclose').addEventListener('click', function () { player.close(); });
   player.addEventListener('click', function (ev) { if (ev.target === player) player.close(); });
-  player.addEventListener('close', function () { stage.replaceChildren(); });
+  player.addEventListener('close', function () { stage.replaceChildren(); previews(); });
+
+  /* Slide-in on scroll, number count-up, ad previews that play while on screen */
+  each('.grid, .tools', function (g) { [].forEach.call(g.children, function (li, i) { if (!g.classList.contains('long')) li.style.setProperty('--d', i); }); });
+  function count(el) {
+    var end = el.textContent, num = parseFloat(end), unit = end.replace(/[\d.]/g, ''), dec = (end.split('.')[1] || '').replace(/\D/g, '').length, t0 = performance.now();
+    (function step(t) {
+      var p = Math.min(1, Math.max(0, (t - t0) / 1600)), k = 1 - Math.pow(1 - p, 4);
+      el.textContent = p < 1 ? (num * k).toFixed(dec) + unit : end;
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      seen.unobserve(x.target);
+      x.target.classList.add('in');
+      var n = x.target.querySelector('[data-count]');
+      if (n && !still) count(n);
+    });
+  }, { threshold: .12 });
+  each('.reveal', function (el) { seen.observe(el); });
+
+  var paused = still, saver = navigator.connection && navigator.connection.saveData;
+  function previews() {
+    each('.prev', function (v) {
+      if (v.show && !paused && !player.open && !saver) {
+        if (!v.src) v.src = v.dataset.src;
+        v.muted = true;
+        var p = v.play();
+        if (p) p.catch(function () {});
+      } else v.pause();
+    });
+  }
+  var near = new IntersectionObserver(function (list) {
+    list.forEach(function (x) { x.target.show = x.isIntersecting; });
+    previews();
+  }, { threshold: .25 });
+  each('.prev', function (v) {
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    near.observe(v);
+  });
+
+  /* Thumbnails lean towards the mouse */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !still) each('.thumb', function (th) {
+    th.addEventListener('pointermove', function (ev) {
+      var b = th.getBoundingClientRect();
+      th.style.setProperty('--ry', ((ev.clientX - b.left) / b.width - .5) * 9 + 'deg');
+      th.style.setProperty('--rx', (.5 - (ev.clientY - b.top) / b.height) * 7 + 'deg');
+    });
+    th.addEventListener('pointerleave', function () { th.style.removeProperty('--rx'); th.style.removeProperty('--ry'); });
+  });
+
+  /* Falling lines (they speed up while scrolling) and the drifting ribbon */
+  var cv = document.getElementById('rain'), cx = cv.getContext('2d'), W, H, lines = [], boost = 0, lastY = scrollY, last = 0, pos = 0, hold = false, touch = 0;
+  function size() {
+    var r = Math.min(devicePixelRatio || 1, 2);
+    if (W === innerWidth && Math.abs(H - innerHeight) < 120) return; // phone address bar showing or hiding
+    W = innerWidth; H = innerHeight;
+    cv.width = W * r; cv.height = H * r; cv.style.height = H + 'px';
+    cx.setTransform(r, 0, 0, r, 0, 0);
+    lines = Array.from({ length: Math.round(Math.min(64, 18 + W / 30)) }, function () {
+      var z = Math.random();
+      return { x: Math.random() * (W + 260), y: Math.random() * (H + 200) - 200, len: 70 + z * 120, v: 420 + z * 620, a: .1 + z * .42 };
+    });
+  }
+  function frame(t) {
+    if (paused) return;
+    var dt = Math.min(.05, (t - last) / 1000); last = t;
+    boost = Math.min(3, boost * .93 + Math.abs(scrollY - lastY) * .012); lastY = scrollY;
+    cx.clearRect(0, 0, W, H);
+    lines.forEach(function (l) {
+      var d = l.v * dt * (1 + boost);
+      l.y += d; l.x -= d * .235;
+      if (l.y > H + 10) { l.y = -l.len - Math.random() * 120; l.x = Math.random() * (W + 260); }
+      cx.strokeStyle = 'rgba(11,13,16,' + l.a + ')';
+      cx.beginPath(); cx.moveTo(l.x, l.y); cx.lineTo(l.x + l.len * .235, l.y - l.len); cx.stroke();
+    });
+    if (copy && !hold && !player.open && t > touch) {
+      var loop = copy.offsetLeft - first.offsetLeft;
+      if (Math.abs(ribbon.scrollLeft - pos) > 2) pos = ribbon.scrollLeft;
+      pos += 46 * dt;
+      if (pos >= loop) pos -= loop;
+      ribbon.scrollLeft = pos;
+    }
+    requestAnimationFrame(frame);
+  }
+  function run() { last = performance.now(); requestAnimationFrame(frame); }
+  ribbon.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') hold = true; });
+  ribbon.addEventListener('pointerleave', function () { hold = false; });
+  ribbon.addEventListener('focusin', function () { hold = true; });
+  ribbon.addEventListener('focusout', function () { hold = false; });
+  ['touchstart', 'touchmove', 'touchend'].forEach(function (n) { ribbon.addEventListener(n, function () { touch = performance.now() + 2500; }, { passive: true }); });
+  addEventListener('resize', size);
+  size();
+  if (!paused) run();
+
+  var motion = document.getElementById('motion');
+  motion.hidden = still;
+  motion.addEventListener('click', function () {
+    paused = !paused;
+    motion.setAttribute('aria-pressed', paused);
+    motion.textContent = paused ? 'Play motion' : 'Pause motion';
+    previews();
+    if (!paused) run();
+  });
 
   /* Highlight the section on screen in the menu */
   var links = [].slice.call(document.querySelectorAll('.nav li a'));
   var secs = links.map(function (a) { return document.querySelector(a.hash); });
+  var photo = document.querySelector('.photo img');
   function mark() {
+    root.style.setProperty('--read', scrollY / Math.max(1, root.scrollHeight - innerHeight));
+    if (!still) photo.style.setProperty('--shift', Math.min(18, scrollY * .05) + 'px');
     var now = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * .4) now = i; });
     if (end) now = secs.length - 1;
