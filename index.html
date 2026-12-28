@@ -444,7 +444,7 @@
     W = innerWidth; H = innerHeight;
     cv.width = W * r; cv.height = H * r; cv.style.height = H + 'px';
     cx.setTransform(r, 0, 0, r, 0, 0);
-    lines = Array.from({ length: Math.round(Math.min(64, 18 + W / 30)) }, function () {
+    lines = Array.from({ length: Math.round(Math.min(38, 10 + W / 54)) }, function () {
       var z = Math.random();
       return { x: Math.random() * (W + 260), y: Math.random() * (H + 200) - 200, len: 70 + z * 120, v: 420 + z * 620, a: .1 + z * .42 };
     });
